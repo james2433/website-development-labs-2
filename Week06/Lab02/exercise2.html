@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Helpers Exercise 2</title>
+</head>
+
+<body>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+<script id="comment-template" type="text/x-handlebars-template">
+  <p>Name: {{name}}</p>
+  <p>Date: {{date}}</p>
+  <p>Comment: {{{comment}}}</p>
+
+  {{#if social.length}}
+    <ul>
+      {{#each social}}
+        <li>{{site}}  {{name}}</li>
+      {{/each}}
+    </ul>
+  {{else}}
+    <p>No social sites listed.</p>
+  {{/if}}
+</script>
+
+<script>
+  const data = {
+    name: "Jack",
+    date: "12/03/18",
+    comment: "This is a really <strong>awesome</strong> tutorial. Thanks.",
+    social: [
+      { site: "Twitter", name: "Jack_Franklin" },
+      { site: "Github", name: "jackfranklin" }
+    ]
+  };
+
+  const source = document.querySelector("#comment-template").innerHTML;
+  const template = Handlebars.compile(source);
+  const html = template(data);
+
+  document.body.innerHTML += html;
+</script>
+
+</body>
+</html>
