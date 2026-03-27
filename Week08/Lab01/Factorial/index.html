@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Factorial</title>
+
+  <head>
+    <style>
+      .container {
+        width: 50%;
+        margin: 1em auto;
+      }
+
+      .form-row {
+        display: flex;
+      }
+
+      label {
+        flex: 0 1 20%;
+        font-weight: bold;
+      }
+
+      form input {
+        flex: 1;
+        padding: .5em;
+        margin-bottom: 1em;
+      }
+
+      form button {
+        padding: 1em;
+        background: green;
+        color: white;
+        border: 0;
+        border-radius: 5%;
+      }
+    </style>
+
+  </head>
+
+<body>
+  <div class="container">
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Factorial Calculator</title>
+</head>
+<body>
+  <h2>Factorial Calculator</h2>
+  
+  <form id="factorialForm">
+    <label for="number">Enter a number:</label>
+    <input type="number" id="number" required>
+    <br><br>
+    <label for="result">Factorial:</label>
+    <input type="text" id="result" readonly>
+    <br><br>
+    <button type="submit">Calculate Factorial</button>
+  </form>
+
+  <script>
+    
+    const form = document.getElementById('factorialForm');
+    const numberInput = document.getElementById('number');
+    const resultInput = document.getElementById('result');
+
+  
+    function factorial(n) {
+      if (n < 0) return "Invalid input";
+      if (n === 0 || n === 1) return 1;
+      let fact = 1;
+      for (let i = 2; i <= n; i++) {
+        fact *= i;
+      }
+      return fact;
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); 
+      const num = parseInt(numberInput.value);
+      const result = factorial(num);
+      resultInput.value = result;
+    });
+  </script>
+</body>
+</html>
