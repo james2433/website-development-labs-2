@@ -157,13 +157,13 @@ function displayCards(list) {
     results.innerHTML = ""; 
 
     list.forEach(friend => {
-        results.innerHTML += `
+        results.innerHTML += 
             <div class="card">
                 <h3>${friend.name}</h3>
                 <p>City: ${friend.city}</p>
                 <p>Age: ${friend.age}</p>
             </div>
-        `;
+        ;
     });
 }
 
